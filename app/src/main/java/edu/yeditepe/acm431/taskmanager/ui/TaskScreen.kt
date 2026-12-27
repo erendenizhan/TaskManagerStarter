@@ -84,10 +84,16 @@ fun TaskScreenContent(
 
                 Button(
                     onClick = {
-                        // TODO Q2-1: Trim and validate taskTitle.
-                        // If it is not blank, call onAddTask(...) and clear the field.
+                        val trimmedTitle = taskTitle.trim()
+                        if (trimmedTitle.isNotBlank()) {
+                            onAddTask(trimmedTitle)
+                            taskTitle = ""
+                        }
                     }
                 ) {
+                        // TODO Q2-1: Trim and validate taskTitle.
+                        // If it is not blank, call onAddTask(...) and clear the field.
+
                     Text("Add")
                 }
             }
