@@ -4,6 +4,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.update
 
 /**
  * In-memory repository.
@@ -36,6 +37,20 @@ class TaskRepository {
      * Q3 – Add a task to the in-memory collection.
      */
     suspend fun addTask(title: String) {
+        val trimmedTitle = title.trim()
+        if (trimmedTitle.isBlank()) return
+
+        _tasks.update { currentTasks ->
+            val nextId = (currentTasks.maxOfOrNull { it.id } ?: 0) + 1
+            val newTask = Task(
+                id = nextId,
+                title = trimmedTitle,
+                description = "No description provided.",
+                isCompleted = false
+            )
+            currentTasks + newTask
+        }
+    }
         // TODO Q3-1: Create a Task with a unique id and append it to _tasks.value.
         // Suggested description: "No description provided."
         // Do not replace the entire existing list.
