@@ -104,10 +104,22 @@ fun TaskScreenContent(
                 }
 
                 else -> {
-                    // TODO Q1-1: Display uiState.tasks in a LazyColumn.
-                    // Reuse TaskItem for every row.
-                    // TODO Q2-2: Pass a callback that calls
-                    // onTaskCompletionChange(task.id, newCompletionValue).
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        items(
+                            items = uiState.tasks,
+                            key = { task -> task.id }
+                        ) { task ->
+                            TaskItem(
+                                task = task,
+                                onCompletionChanged = { newCompletionValue ->
+                                    onTaskCompletionChange(task.id, newCompletionValue)
+                                }
+                            )
+                        }
+                    }
                 }
             }
         }
